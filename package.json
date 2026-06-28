@@ -1,0 +1,11 @@
+{
+  "name": "melody-arrangement-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static web app for generating harmony, orchestration, and arrangement ideas from numbered musical notation.",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html styles.css styleData.js melodyParser.js app.js dist/",
+    "preview": "python3 -m http.server 5173"
+  },
+  "devDependencies": {}
+}

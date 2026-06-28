@@ -1,0 +1,433 @@
+:root {
+  color-scheme: light;
+  --bg: #fff6f8;
+  --panel: rgba(255, 255, 255, 0.88);
+  --ink: #33242a;
+  --muted: #7c6670;
+  --line: #f0cbd6;
+  --accent: #c85c83;
+  --accent-dark: #9f3f64;
+  --soft: #ffe8ef;
+  --soft-2: #fff0f4;
+  --gold: #b9893d;
+  --shadow: 0 20px 50px rgba(145, 70, 98, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(255, 214, 225, 0.8), transparent 36%),
+    linear-gradient(315deg, rgba(255, 236, 241, 0.9), transparent 42%),
+    var(--bg);
+  color: var(--ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+}
+
+button,
+textarea,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hero,
+.app-shell {
+  width: min(1220px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 34px 0 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.version-badge {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--accent-dark);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.app-shell {
+  padding: 12px 0 42px;
+  display: grid;
+  gap: 18px;
+}
+
+.section-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.section-title {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.section-title > span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+}
+
+.section-title h2 {
+  margin-bottom: 4px;
+  font-size: 22px;
+}
+
+.section-title p,
+.note-help {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.form-grid,
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+}
+
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+  padding: 14px;
+  line-height: 1.7;
+}
+
+select {
+  padding: 12px;
+}
+
+.input-actions,
+.result-topbar,
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 13px 16px;
+  font-weight: 900;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+.secondary-button,
+.ghost-button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--accent-dark);
+}
+
+.secondary-button:hover,
+.ghost-button:hover {
+  background: var(--soft);
+}
+
+.upload-card {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--soft-2);
+  padding: 14px;
+}
+
+.upload-card span {
+  color: var(--ink);
+}
+
+.upload-card small {
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.rules-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+}
+
+.rules-card h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.rules-grid p {
+  margin: 0;
+  border: 1px solid #f2d6df;
+  border-radius: 8px;
+  background: var(--soft-2);
+  padding: 12px;
+}
+
+.rules-grid strong,
+.rules-grid span {
+  display: block;
+}
+
+.rules-grid strong {
+  color: var(--accent-dark);
+  margin-bottom: 4px;
+}
+
+.rules-grid span {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.style-card {
+  min-height: 156px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.style-card strong {
+  font-size: 18px;
+}
+
+.style-card span {
+  color: var(--muted);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.style-card em {
+  color: var(--accent-dark);
+  font-style: normal;
+  font-size: 13px;
+}
+
+.style-card.active {
+  border-color: var(--accent);
+  background: var(--soft);
+  box-shadow: inset 0 0 0 2px rgba(200, 92, 131, 0.16);
+}
+
+.result {
+  display: grid;
+  gap: 16px;
+}
+
+.empty-state {
+  min-height: 180px;
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+}
+
+.result-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 18px;
+}
+
+.result-card h3 {
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.result-card p,
+.result-card li {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.analysis-grid,
+.measure-grid,
+.orchestration-grid,
+.reference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.analysis-grid p,
+.measure-card,
+.instrument-group,
+.reference-card {
+  border: 1px solid #f2d6df;
+  border-radius: 8px;
+  background: var(--soft-2);
+  padding: 14px;
+}
+
+.analysis-grid p,
+.reference-card p {
+  margin: 0;
+}
+
+.analysis-grid strong,
+.reference-card strong,
+.measure-card strong {
+  display: block;
+  color: var(--accent-dark);
+  margin-bottom: 6px;
+}
+
+.analysis-grid span,
+.reference-card span,
+.measure-card span {
+  display: block;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.measure-card {
+  display: grid;
+  gap: 6px;
+}
+
+.instrument-group h4 {
+  margin-bottom: 10px;
+  color: var(--accent-dark);
+}
+
+.instrument-group p {
+  margin-bottom: 10px;
+}
+
+.instrument-group p:last-child,
+.reference-card p:last-child {
+  margin-bottom: 0;
+}
+
+.copyright-note {
+  border-left: 4px solid var(--gold);
+  background: #fff9ed;
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.step-list {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.export-panel {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .result-topbar {
+    display: block;
+  }
+
+  .version-badge {
+    display: inline-block;
+    margin-top: 16px;
+  }
+
+  .section-panel {
+    padding: 16px;
+  }
+
+  .input-actions {
+    display: grid;
+    justify-content: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+}

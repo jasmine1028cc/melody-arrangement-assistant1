@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>旋律风格改编助手</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Melody Arrangement Studio</p>
+        <h1>旋律风格改编助手</h1>
+        <p class="subtitle">输入一段旋律，生成不同风格的和声、配器与编曲方案。</p>
+      </div>
+      <span class="version-badge">可运行原型</span>
+    </header>
+
+    <main class="app-shell">
+      <section class="section-panel melody-panel">
+        <div class="section-title">
+          <span>1</span>
+          <div>
+            <h2>旋律输入区</h2>
+            <p>使用数字简谱输入旋律，并选择调性和节拍。</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            调性
+            <select id="keySelect">
+              <option value="C major">C 大调</option>
+              <option value="G major">G 大调</option>
+              <option value="D major">D 大调</option>
+              <option value="F major">F 大调</option>
+              <option value="A minor">A 小调</option>
+              <option value="E minor">E 小调</option>
+              <option value="D minor">D 小调</option>
+            </select>
+          </label>
+
+          <label>
+            节拍
+            <select id="meterSelect">
+              <option value="4/4">4/4</option>
+              <option value="3/4">3/4</option>
+              <option value="6/8">6/8</option>
+              <option value="2/4">2/4</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="jianpuInput">数字简谱输入</label>
+        <textarea id="jianpuInput" rows="5">1 1 5 5 6 6 5 - | 4 4 3 3 2 2 1 -</textarea>
+
+        <div class="input-actions">
+          <button id="fillExampleButton" type="button" class="secondary-button">填入示例旋律</button>
+          <p class="note-help">示例：1 1 5 5 6 6 5 - | 4 4 3 3 2 2 1 -</p>
+        </div>
+
+        <div class="rules-card">
+          <h3>数字简谱输入规则</h3>
+          <div class="rules-grid">
+            <p><strong>1 2 3 4 5 6 7</strong><span>表示音级</span></p>
+            <p><strong>0</strong><span>表示休止符</span></p>
+            <p><strong>-</strong><span>表示延长音</span></p>
+            <p><strong>|</strong><span>表示小节线</span></p>
+            <p><strong>1'</strong><span>表示高八度</span></p>
+            <p><strong>1,</strong><span>表示低八度</span></p>
+            <p><strong>空格</strong><span>用于分隔音符</span></p>
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <label class="upload-card">
+            <span>导入 MusicXML</span>
+            <input id="musicXmlInput" type="file" accept=".musicxml,.xml" />
+            <small id="musicXmlStatus">文件解析功能将在后续版本加入。</small>
+          </label>
+          <label class="upload-card">
+            <span>导入 MIDI</span>
+            <input id="midiInput" type="file" accept=".mid,.midi" />
+            <small id="midiStatus">文件解析功能将在后续版本加入。</small>
+          </label>
+          <label class="upload-card">
+            <span>导入简谱文本</span>
+            <input id="jianpuFileInput" type="file" accept=".txt,.text" />
+            <small id="jianpuFileStatus">文件解析功能将在后续版本加入。</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="section-panel">
+        <div class="section-title">
+          <span>2</span>
+          <div>
+            <h2>风格选择区</h2>
+            <p>选择一个目标风格，配器、和声与参考曲目会随之变化。</p>
+          </div>
+        </div>
+        <div id="styleGrid" class="style-grid"></div>
+      </section>
+
+      <section class="section-panel result-panel" aria-live="polite">
+        <div class="result-topbar">
+          <div class="section-title">
+            <span>3</span>
+            <div>
+              <h2>生成结果区</h2>
+              <p id="resultHint">点击生成后，会输出旋律分析、两套和声方案、详细配器、曲目参考和编曲步骤。</p>
+            </div>
+          </div>
+          <button id="generateButton" type="button">生成改编方案</button>
+        </div>
+        <div id="result" class="result empty-state">
+          <p>准备好旋律和风格后，生成你的第一份改编草案。</p>
+        </div>
+      </section>
+
+      <section class="section-panel export-panel">
+        <div class="section-title">
+          <span>4</span>
+          <div>
+            <h2>导出区</h2>
+            <p>第一阶段先保留操作入口，方便后续接入真实导出。</p>
+          </div>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="secondary-button export-placeholder">导出文字方案</button>
+          <button type="button" class="secondary-button export-placeholder">导出 MusicXML</button>
+          <button type="button" class="secondary-button export-placeholder">导出 MIDI</button>
+          <button id="copyButton" type="button" class="secondary-button">复制到剪贴板</button>
+        </div>
+        <p id="exportStatus" class="note-help">导出 MusicXML 和 MIDI 会在后续版本加入；复制按钮当前可用。</p>
+      </section>
+    </main>
+
+    <script src="styleData.js"></script>
+    <script src="melodyParser.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
